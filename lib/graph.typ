@@ -1,35 +1,32 @@
 #import "@preview/cetz:0.3.4"
 #import "styles/base.typ": *
 #import "styles/default.typ": default-style
+#import "shape.typ": node
 
 #let graph-node(id, label, pos, node-fill: luma(245), node-stroke: auto, style: default-style) = {
-  import cetz.draw: *
   let g = style.graph
-  let w = g.node-width
-  let h = g.node-height
-  let r = g.node-radius
+  let w = to-cm(g.node-width)
+  let h = to-cm(g.node-height)
   let s = if node-stroke == auto { (paint: luma(160), thickness: g.node-stroke) } else { node-stroke }
   let x = pos.at(0)
   let y = pos.at(1)
 
-  rect(
+  node(
     (x - w / 2, y + h / 2),
-    (x + w / 2, y - h / 2),
-    radius: r,
-    fill: node-fill,
-    stroke: s,
-    name: id,
-  )
-  content(
-    (x, y),
+    w,
+    height: h,
     text(font: style.fonts.sans, size: g.node-text-size, weight: "regular", raw(label)),
+    role: (fill: node-fill, stroke: s),
+    radius: g.node-radius,
+    name: id,
+    style: style,
   )
 }
 
 #let graph-edge(from-pos, to-pos, bend: 0, label: none, label-pos: 0.3, label-sep: 0, dash: none, style: default-style) = {
   import cetz.draw: *
   let g = style.graph
-  let h = g.node-height
+  let h = to-cm(g.node-height)
 
   let sx = from-pos.at(0)
   let sy = from-pos.at(1) - h / 2
@@ -70,7 +67,6 @@
 
 #let graph(nodes, edges, title: none, style: default-style) = {
   import cetz.draw: *
-  let g = style.graph
 
   if title != none {
     content(

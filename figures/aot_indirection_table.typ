@@ -52,7 +52,7 @@
   let reg-y = 0
   let tab-y = -1.5
   let blob-x = tab-w + 2.0
-  let rh = default-style.geometry.row-height
+  let rh = to-cm(default-style.geometry.row-height)
 
   let tab-geo = grid-geo((0, tab-y), tab-cols, table-rows.len(), header: tab-header)
   let blob-geo = listing-geo((blob-x, reg-y + 0.2), code-w, code-lines.len(), header: blob-header)

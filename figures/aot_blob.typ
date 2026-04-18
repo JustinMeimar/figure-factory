@@ -32,7 +32,7 @@
   let all-data = d1 + meta-data
   let patch-cols = auto-grid-widths(((role: "cell-alt"),), all-data.map(item => (item,)), header: [RuntimePatch])
   let patch-w = patch-cols.at(0).width
-  let rh = default-style.geometry.row-height
+  let rh = to-cm(default-style.geometry.row-height)
   let card-gap = 0.35
 
   let blob-geo = listing-geo((0, 0), code-w, code-lines.len(), header: blob-header)

@@ -1,3 +1,5 @@
+#let to-cm(v) = if type(v) == length { v / 1cm } else { v }
+
 #let resolve-role(style, role-name) = {
   if type(role-name) == dictionary { role-name }
   else { style.roles.at(role-name) }

@@ -13,7 +13,7 @@
     caption-desc:   (fill: none,       stroke: none,  text-size: 9pt,  text-weight: "regular",  font-key: "sans"),
   ),
   connector: (stroke-weight: 0.6pt, paint: black),
-  geometry: (row-height: 0.56, line-height: 0.46, padding: 0.5, code-pad: 0.3, border-weight: 0.8pt),
+  geometry: (row-height: 0.56cm, line-height: 0.46cm, padding: 0.5cm, code-pad: 0.3cm, border-weight: 0.8pt),
   chart: (
     size: (9, 6),
     palette: (
@@ -28,14 +28,14 @@
     bar-width: 0.8,
   ),
   graph: (
-    node-width: 2.2,
-    node-height: 0.65,
+    node-width: 2.2cm,
+    node-height: 0.65cm,
     node-radius: 8pt,
     node-stroke: 0.8pt,
     edge-stroke: 0.6pt,
     edge-paint: black,
     label-size: 8.5pt,
-    label-offset: 0.15,
+    label-offset: 0.15cm,
     node-text-size: 9.5pt,
   ),
 )

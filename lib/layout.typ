@@ -16,7 +16,7 @@
   let widths = range(n).map(j => {
     let col = columns.at(j)
     let role-name = if type(col) == str { col } else { col.role }
-    let pad = if type(col) == str { style.geometry.padding } else { col.at("padding", default: style.geometry.padding) }
+    let pad = to-cm(if type(col) == str { style.geometry.padding } else { col.at("padding", default: style.geometry.padding) })
     let role = resolve-role(style, role-name)
     let items = rows.map(row => {
       let cell = row.at(j)
@@ -75,7 +75,7 @@
 }
 
 #let grid-geo(pos, columns, row-count, header: none, style: default-style) = {
-  let rh = style.geometry.row-height
+  let rh = to-cm(style.geometry.row-height)
   let col-widths = columns.map(c => c.width)
   let w = col-widths.sum()
   let x = pos.at(0)
@@ -93,9 +93,9 @@
 }
 
 #let listing-geo(pos, width, line-count, header: none, style: default-style) = {
-  let rh = style.geometry.row-height
-  let pad = style.geometry.code-pad
-  let line-h = style.geometry.line-height
+  let rh = to-cm(style.geometry.row-height)
+  let pad = to-cm(style.geometry.code-pad)
+  let line-h = to-cm(style.geometry.line-height)
   let x = pos.at(0)
   let y = pos.at(1)
   if header != none { y = y - rh }

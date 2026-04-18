@@ -2,20 +2,24 @@
 #import "styles/base.typ": *
 #import "styles/default.typ": default-style
 
-#let node(pos, width, height: none, body, role: "cell", radius: 0pt, style: default-style) = {
+#let node(pos, width, height: none, body, role: "cell", radius: 0pt, name: none, style: default-style) = {
   import cetz.draw: *
   let r = resolve-role(style, role)
-  let rh = if height != none { height } else { style.geometry.row-height }
+  let rh = to-cm(if height != none { height } else { style.geometry.row-height })
   let x = pos.at(0)
   let y = pos.at(1)
-  rect((x, y), (x + width, y - rh), stroke: r.stroke, fill: r.fill, radius: radius)
+  rect(
+    (x, y), (x + width, y - rh),
+    stroke: r.stroke, fill: r.fill, radius: radius,
+    ..if name != none { (name: name) } else { (:) },
+  )
   content((x + width / 2, y - rh / 2), body)
 }
 
 #let section-header(pos, width, label, style: default-style) = {
   import cetz.draw: *
   let r = resolve-role(style, "header")
-  let rh = style.geometry.row-height
+  let rh = to-cm(style.geometry.row-height)
   let x = pos.at(0)
   let y = pos.at(1)
   rect((x, y), (x + width, y - rh), stroke: r.stroke, fill: r.fill)
@@ -24,7 +28,7 @@
 
 #let cell-grid(pos, columns, rows, header: none, style: default-style) = {
   import cetz.draw: *
-  let rh = style.geometry.row-height
+  let rh = to-cm(style.geometry.row-height)
   let col-widths = columns.map(c => c.width)
   let w = col-widths.sum()
   let x = pos.at(0)
@@ -55,9 +59,9 @@
 
 #let code-listing(pos, width, lines, header: none, regions: (), style: default-style) = {
   import cetz.draw: *
-  let rh = style.geometry.row-height
-  let pad = style.geometry.code-pad
-  let line-h = style.geometry.line-height
+  let rh = to-cm(style.geometry.row-height)
+  let pad = to-cm(style.geometry.code-pad)
+  let line-h = to-cm(style.geometry.line-height)
   let h = lines.len() * line-h + 2 * pad
   let x = pos.at(0)
   let y = pos.at(1)
