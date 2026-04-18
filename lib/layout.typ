@@ -1,4 +1,5 @@
-#import "styles/default.typ": *
+#import "styles/base.typ": *
+#import "styles/default.typ": default-style
 
 #let measure-text-width(items, size, padding: 0.6) = {
   if items.len() == 0 { return padding }

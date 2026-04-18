@@ -1,3 +1,4 @@
+#import "styles/base.typ": *
 #import "styles/default.typ": *
 #import "styles/clean.typ": *
 #import "layout.typ": *

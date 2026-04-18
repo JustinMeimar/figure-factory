@@ -1,5 +1,6 @@
 #import "@preview/cetz:0.3.4"
-#import "styles/default.typ": *
+#import "styles/base.typ": *
+#import "styles/default.typ": default-style
 
 #let node(pos, width, height: none, body, role: "cell", radius: 0pt, style: default-style) = {
   import cetz.draw: *

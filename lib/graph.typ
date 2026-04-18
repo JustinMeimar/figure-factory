@@ -1,5 +1,6 @@
 #import "@preview/cetz:0.3.4"
-#import "styles/default.typ": *
+#import "styles/base.typ": *
+#import "styles/default.typ": default-style
 
 #let graph-node(id, label, pos, node-fill: luma(245), node-stroke: auto, style: default-style) = {
   import cetz.draw: *

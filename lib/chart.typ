@@ -1,6 +1,7 @@
 #import "@preview/cetz:0.3.4"
 #import "@preview/cetz-plot:0.1.1": plot as cetz-plot, chart as cetz-chart
-#import "styles/default.typ": *
+#import "styles/base.typ": *
+#import "styles/default.typ": default-style
 
 #let line-chart(
   data,
